@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>L's Multiplication Game</title>
+  <style>
+    #game, #results { display: none; }
+    #feedback { font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Home screen -->
+  <div id="home">
+    <h1>I'm here to help you learn your Multiplication Table</h1>
+    <p>I made this game to help you out.</p>
+    <p>Choose how many questions:</p>
+    <button type="button" onclick="startGame(25)">25</button>
+    <button type="button" onclick="startGame(50)">50</button>
+    <button type="button" onclick="startGame(75)">75</button>
+    <button type="button" onclick="startGame(100)">100</button>
+  </div>
+
+  <!-- Game screen -->
+  <div id="game">
+    <h2>Let’s play!</h2>
+    <p id="progress"></p>
+    <p id="question"></p>
+    <input type="number" id="answer">
+    <button type="button" onclick="checkAnswer()">Submit</button>
+    <p id="feedback"></p>
+  </div>
+
+  <!-- Results screen -->
+  <div id="results">
+    <h2>Game Over!</h2>
+    <p id="score"></p>
+    <button type="button" onclick="document.getElementById('home').style.display='block'; document.getElementById('results').style.display='none';">Play Again</button>
+  </div>
+
+  <script>
+    let a, b; 
+    let questionCount = 0;
+    let correctCount = 0;
+    let maxQuestions = 0;
+
+    function startGame(num) {
+      // reset everything
+      questionCount = 0;
+      correctCount = 0;
+      maxQuestions = num; // set from button choice
+
+      document.getElementById("home").style.display = "none";
+      document.getElementById("results").style.display = "none";
+      document.getElementById("game").style.display = "block";
+      newQuestion();
+    }
+
+    function newQuestion() {
+      if (questionCount >= maxQuestions) {
+        endGame();
+        return;
+      }
+
+      // full multiplication table 3-8
+      a = Math.floor(Math.random() * 6) + 3;
+      b = Math.floor(Math.random() * 6) + 3;
+      questionCount++;
+
+      document.getElementById("progress").textContent = 
+        `Question ${questionCount} of ${maxQuestions}`;
+      document.getElementById("question").textContent = `${a} × ${b} = ?`;
+      document.getElementById("answer").value = "";
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function checkAnswer() {
+        const userAnswer = Number(document.getElementById("answer").value);
+        const correctAnswer = a * b;
+
+        if (userAnswer === correctAnswer) {
+            correctCount++;
+            document.getElementById("feedback").textContent = "✅ Correct!";
+    }   else {
+            document.getElementById("feedback").textContent = `❌ Incorrect. The answer was ${correctAnswer}.`;
+    }
+
+    // Move to the next question after a short pause
+        setTimeout(newQuestion, 800);
+  }
+
+    function endGame() {
+      document.getElementById("game").style.display = "none";
+      document.getElementById("results").style.display = "block";
+      document.getElementById("score").textContent = 
+        `You got ${correctCount} out of ${maxQuestions} correct!`;
+    }
+  </script>
+
+</body>
+</html>
